@@ -1,134 +1,307 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel=""stylesheet" href=""style.css">
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Akshitha Balan | Portfolio</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Portfolio</title>
   <style>
-    body {
-      font-family: Arial, sans-serif;
+    /* Reset */
+    * {
       margin: 0;
       padding: 0;
-      background: #f9fafb;
-      color: #333;
+      box-sizing: border-box;
     }
-    header {
-      background: linear-gradient(to right, #6366f1, #ec4899, #fbbf24);
-      color: white;
-      padding: 2rem;
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #f5f5f5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Navbar */
+    nav {
+      width: 100%;
+      background: #111;
+      padding: 15px 40px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: center; /* Center align name */
+    }
+
+    nav h1 {
+      font-family: 'Georgia', serif;
+      font-size: 28px;
+      font-weight: bold;
+      color: #00d4ff;
+      text-transform: capitalize;
       text-align: center;
     }
-    header h1 {
-      margin: 0;
-      font-size: 2.5rem;
+
+    main {
+      margin-top: 100px;
+      text-align: center;
+      max-width: 900px;
+      width: 100%;
+      padding: 20px;
     }
-    header p {
-      margin: .5rem 0;
-      font-size: 1rem;
+
+    /* Profile Photo */
+    .profile-photo {
+      width: 220px;
+      height: 220px;
+      border-radius: 20px; /* Rounded edges */
+      object-fit: cover;
+      border: 4px solid #00d4ff;
+      box-shadow: 0 0 25px rgba(0, 212, 255, 0.5);
+      margin: 20px auto;
+      display: block;
     }
-    section {
-      max-width: 1000px;
-      margin: 2rem auto;
-      padding: 1rem;
+
+    /* Greeting and Message Animation */
+    .animated-text {
+      font-size: 22px;
+      margin: 15px 0;
+      min-height: 40px;
+      white-space: pre-wrap;
     }
-    .card {
-      background: white;
+
+    /* About Me Section */
+    .about-box {
+      margin: 30px auto;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.05);
       border-radius: 12px;
-      padding: 1.5rem;
-      margin-bottom: 1.5rem;
-      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      box-shadow: 0 0 15px rgba(0, 212, 255, 0.2);
+      text-align: center; /* Center content */
     }
-    h2 {
-      margin-top: 0;
-      font-size: 1.5rem;
-      color: #111827;
+
+    .about-box h2 {
+      color: #00d4ff;
+      margin-bottom: 15px;
+      font-size: 24px;
+      text-align: center; /* Center title */
     }
-    .skills span {
-      display: inline-block;
-      background: #f3f4f6;
-      border-radius: 6px;
-      padding: 0.3rem 0.7rem;
-      margin: 0.3rem;
-      font-size: 0.85rem;
+
+    .about-box p {
+      font-size: 16px;
+      line-height: 1.6;
+      color: #ddd;
+      text-align: justify; /* Paragraph neatly justified */
     }
-    footer {
+
+    /* Toggles Section */
+    .toggles {
+      margin-top: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .toggle-row {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .toggle {
+      padding: 20px;
+      background: #1a1a1a;
+      border-radius: 12px;
       text-align: center;
-      padding: 2rem;
-      background: #111827;
-      color: #9ca3af;
-      font-size: 0.85rem;
+      font-size: 18px;
+      font-weight: bold;
+      color: #00d4ff;
+      cursor: pointer;
+      transition: transform 0.3s ease, background 0.3s ease;
+      min-width: 150px;
     }
-    a {
-      color: #2563eb;
+
+    .toggle:hover {
+      transform: translateY(-5px);
+      background: #00d4ff;
+      color: #111;
+    }
+
+    @media (max-width: 768px) {
+      .toggle-row {
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .toggle-row {
+        flex-direction: column;
+      }
+    }
+
+    /* Sidebar Styles */
+    .sidebar {
+      position: fixed;
+      top: 60px; /* below navbar */
+      left: 0;
+      width: 50px; /* collapsed width */
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      transition: width 0.3s;
+      overflow: hidden;
+      z-index: 999;
+      border-right: 1px solid #00d4ff;
+    }
+
+    .sidebar.expanded {
+      width: 200px;
+    }
+
+    .sidebar-icon {
+      display: block;
+      width: 40px;
+      height: 40px;
+      margin: 10px auto;
+      background: #00d4ff;
+      border-radius: 5px;
+      cursor: pointer;
+      text-align: center;
+      line-height: 40px;
+      font-weight: bold;
+      color: #111;
+      font-size: 20px;
+    }
+
+    .sidebar-menu {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sidebar-menu a {
+      padding: 12px 20px;
+      color: #f5f5f5;
       text-decoration: none;
+      font-size: 16px;
+      transition: background 0.3s;
+      white-space: nowrap;
     }
-    a:hover {
-      text-decoration: underline;
+
+    .sidebar-menu a:hover {
+      background: rgba(0, 212, 255, 0.2);
     }
+
   </style>
 </head>
 <body>
-  <header>
+  <!-- Navbar -->
+  <nav>
     <h1>Akshitha Balan</h1>
-    <p>B.Tech (AI & Data Science) | AI/ML Engineer | AI for Cybersecurity</p>
-    <p>Currently in Dubai — open to AI/ML opportunities</p>
-  </header>
+  </nav>
 
-  <section>
-    <div class="card">
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-icon" id="sidebarToggle">&#9776;</div>
+    <div class="sidebar-menu">
+      <a href="index.html">Home</a>
+      <a href="experience.html">Experience</a>
+      <a href="projects.html">Projects</a>
+      <a href="education.html">Education</a>
+      <a href="achievements.html">Achievements</a>
+      <a href="skills.html">Skills</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Profile Photo -->
+    <img src="assets/myphoto.jpg" alt="My Profile Photo" class="profile-photo">
+
+    <!-- Greeting -->
+    <div id="greeting" class="animated-text"></div>
+
+    <!-- Message -->
+    <div id="welcome-message" class="animated-text"></div>
+
+    <!-- About Me -->
+    <div class="about-box">
       <h2>About Me</h2>
-      <p>I am an AI engineer passionate about applied machine learning, computer vision, and explainable AI. I have delivered projects in medical imaging, cybersecurity, and real-time systems. I also enjoy creative writing and poetry, which shapes my communication style.</p>
+      <p>
+        I am a graduate with B.Tech in Computer Science (Artificial Intelligence) and I am currently based in Dubai seeking opportunities in the field of Artificial Intelligence. 
+        I am an optimistic and hardworking individual who can work even under pressure. 
+        During my academic journey I have worked through projects that help me build strong skills in Python, Machine Learning and Deep Learning. 
+        Alongside technical skill I bring strengths in leadership, communication and adaptability developed through tutoring and team work roles. 
+        I am passionate about applying AI for real world problem solving and I aim to grow into a role where I can contribute to innovative solutions and lead impactul projects.
+      </p>
     </div>
 
-    <div class="card">
-      <h2>Skills</h2>
-      <div class="skills">
-        <span>Python</span><span>Machine Learning</span><span>Deep Learning</span>
-        <span>ReactJS</span><span>AI for Cybersecurity</span><span>Computer Vision</span>
-        <span>Explainable AI (SHAP)</span><span>Unity / Unreal</span>
+    <!-- Toggles -->
+    <div class="toggles">
+      <!-- Row 1 -->
+      <div class="toggle-row">
+        <div class="toggle" onclick="location.href='experience.html'">Experience</div>
+        <div class="toggle" onclick="location.href='projects.html'">Projects</div>
+        <div class="toggle" onclick="location.href='education.html'">Education</div>
+      </div>
+      <!-- Row 2 -->
+      <div class="toggle-row">
+        <div class="toggle" onclick="location.href='achievements.html'">Achievements</div>
+        <div class="toggle" onclick="location.href='skills.html'">Skills</div>
+      </div>
+      <!-- Row 3 -->
+      <div class="toggle-row">
+        <div class="toggle" onclick="location.href='contact.html'">Contact</div>
       </div>
     </div>
-
-    <div class="card">
-      <h2>Projects</h2>
-      <ul>
-        <li><strong>Retinal Disease Detection with Explainable AI</strong> — EfficientNet-B0, SHAP, Python</li>
-        <li><strong>Kidney Transplantation Risk Prediction</strong> — Explainable ML, SHAP, Published in IEEE Xplore</li>
-        <li><strong>Automatic Facial Palsy Detection</strong> — Raspberry Pi, TensorFlow Lite, OpenCV</li>
-        <li><strong>Facial Recognition License Verification</strong> — FaceNet, Flask, SQL</li>
-        <li><strong>AI for Social Engineering Attack Prevention</strong> — scikit-learn, NLP</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>Experience</h2>
-      <p><strong>Research & Project Lead</strong> — Led AI/ML projects in healthcare and cybersecurity, published and presented at conferences.</p>
-      <p><strong>Tutor</strong> — 6 months experience teaching programming and math at a private tuition center.</p>
-    </div>
-
-    <div class="card">
-      <h2>Contact</h2>
-      <p>Email: <a href="mailto:youremail@example.com">youremail@example.com</a></p>
-      <p>LinkedIn: <a href="#">linkedin.com/in/akshitha-balan</a></p>
-      <p>GitHub: <a href="#">github.com/yourusername</a></p>
-    </div>
-  </section>
-
-  <footer>
-    <p>© 2025 Akshitha Balan | Built with HTML, CSS & JavaScript</p>
-  </footer>
+  </main>
 
   <script>
-    // Example JavaScript: dynamic greeting
-    const now = new Date();
-    const hour = now.getHours();
-    let greeting;
-    if(hour < 12) greeting = "Good Morning";
-    else if(hour < 18) greeting = "Good Afternoon";
-    else greeting = "Good Evening";
-    document.title = greeting + " | Akshitha Balan Portfolio";
+    // Typing animation function
+    function typeWriterEffect(elementId, text, delay, callback) {
+      let i = 0;
+      function typing() {
+        if (i < text.length) {
+          document.getElementById(elementId).innerHTML += text.charAt(i);
+          i++;
+          setTimeout(typing, delay);
+        } else if (callback) {
+          callback();
+        }
+      }
+      typing();
+    }
+
+    // Determine greeting based on time
+    const hour = new Date().getHours();
+    let greetingText = "";
+    if (hour < 12) {
+      greetingText = "Good Morning";
+    } else if (hour < 18) {
+      greetingText = "Good Afternoon";
+    } else {
+      greetingText = "Good Evening";
+    }
+
+    // Start animation
+    window.onload = function () {
+      typeWriterEffect("greeting", greetingText, 100, function () {
+        typeWriterEffect(
+          "welcome-message",
+          "Welcome to my portfolio, it gives me immense pleasure to introduce myself to you. Hope you will have a good time knowing me.",
+          50
+        );
+      });
+    };
+
+    // Sidebar toggle
+    const sidebar = document.getElementById('sidebar');
+    const toggleBtn = document.getElementById('sidebarToggle');
+    toggleBtn.addEventListener('click', () => {
+      sidebar.classList.toggle('expanded');
+    });
   </script>
-  <script src="<script.js"></script>
 </body>
 </html>

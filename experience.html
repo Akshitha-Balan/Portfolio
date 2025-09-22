@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Experience | Akshitha Balan</title>
+  <style>
+    /* Reset */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #f5f5f5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Navbar */
+    nav {
+      width: 100%;
+      background: #111;
+      padding: 15px 40px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: center;
+    }
+
+    nav h1 {
+      font-family: 'Georgia', serif;
+      font-size: 26px;
+      font-weight: bold;
+      color: #00d4ff;
+    }
+
+    main {
+      margin-top: 100px;
+      padding: 30px;
+      max-width: 900px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    /* Section Box */
+    .content-box {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      padding: 25px;
+      box-shadow: 0 0 15px rgba(0, 212, 255, 0.2);
+    }
+
+    .content-box h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #00d4ff;
+      font-size: 26px;
+    }
+
+    /* Experience List */
+    .content-box.experience ol {
+      margin-left: 20px;
+      line-height: 2;
+    }
+
+    .content-box.experience li {
+      margin-bottom: 20px;
+      font-size: 16px;
+      color: #ddd;
+    }
+
+    .content-box.experience strong {
+      color: #fff;
+    }
+
+    .content-box.experience .desc {
+      display: block;
+      margin-left: 25px;
+      margin-top: 5px;
+    }
+
+    /* Leadership List */
+    .content-box.leadership ol {
+      margin-left: 20px;
+      line-height: 1.8;
+    }
+
+    .content-box.leadership li {
+      margin-bottom: 10px;
+      font-size: 16px;
+      color: #ddd;
+    }
+
+    /* Sidebar Styles */
+    .sidebar {
+      position: fixed;
+      top: 60px; /* below navbar */
+      left: 0;
+      width: 50px; /* collapsed width */
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      transition: width 0.3s;
+      overflow: hidden;
+      z-index: 999;
+      border-right: 1px solid #00d4ff;
+    }
+
+    .sidebar.expanded {
+      width: 200px;
+    }
+
+    .sidebar-icon {
+      display: block;
+      width: 40px;
+      height: 40px;
+      margin: 10px auto;
+      background: #00d4ff;
+      border-radius: 5px;
+      cursor: pointer;
+      text-align: center;
+      line-height: 40px;
+      font-weight: bold;
+      color: #111;
+      font-size: 20px;
+    }
+
+    .sidebar-menu {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sidebar-menu a {
+      padding: 12px 20px;
+      color: #f5f5f5;
+      text-decoration: none;
+      font-size: 16px;
+      transition: background 0.3s;
+      white-space: nowrap;
+    }
+
+    .sidebar-menu a:hover {
+      background: rgba(0, 212, 255, 0.2);
+    }
+
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav>
+    <h1>Akshitha Balan</h1>
+  </nav>
+
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-icon" id="sidebarToggle">&#9776;</div>
+    <div class="sidebar-menu">
+      <a href="index.html">Home</a>
+      <a href="experience.html">Experience</a>
+      <a href="projects.html">Projects</a>
+      <a href="education.html">Education</a>
+      <a href="achievements.html">Achievements</a>
+      <a href="skills.html">Skills</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Experience Box -->
+    <div class="content-box experience">
+      <h2>Experience</h2>
+      <ol>
+        <li>
+          <strong>Cyber Security and Ethical Hacking:</strong>
+          <span class="desc">
+            Interned at <strong>Federal Academy for Cyber Education</strong>, Kochi, Kerala for thirty days learning about the basics of Cyber Security and Ethical Hacking tools like Metasploitable and Kali Linux <strong>[May 2023]</strong>.
+          </span>
+        </li>
+        <li>
+          <strong>Bright Education:</strong>
+          <span class="desc">
+            Three months of tutoring the students in the private tuition center. Also handled the duties of the office along with managing admissions, and advertising for the center <strong>[April 2019 - June 2019]</strong>.
+          </span>
+        </li>
+      </ol>
+    </div>
+
+    <!-- Leadership Box -->
+    <div class="content-box leadership">
+      <h2>Leadership</h2>
+      <ol>
+        <li>Mentor - Hack Club, ASIET - [2024 - 2025]</li>
+        <li>Campus Lead - Hack Club, ASIET - [2023 - 2024]</li>
+        <li>Secretary - AI Club, ASIET - [2023 - 2024]</li>
+        <li>Documentation Lead - NSS, ASIET - [2023]</li>
+        <li>Volunteer - Hack Club, ASIET - [2022 - 2023]</li>
+      </ol>
+    </div>
+  </main>
+
+  <script>
+    // Sidebar toggle
+    const sidebar = document.getElementById('sidebar');
+    const toggleBtn = document.getElementById('sidebarToggle');
+    toggleBtn.addEventListener('click', () => {
+      sidebar.classList.toggle('expanded');
+    });
+  </script>
+</body>
+</html>
